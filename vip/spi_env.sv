@@ -13,11 +13,18 @@ class spi_env extends uvm_env;
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
 
-    if (!uvm_config_db#(spi_env_cfg)::get(this, "", "spi_cfg", spi_cfg))
-      `uvm_fatal("SPI_ENV_CFG", "spi_cfg was not supplied to spi_env")
+    // The environment owns its configuration and obtains top-level VIFs from
+    // config_db. tb_top publishes these at uvm_test_top, an ancestor scope.
+    spi_cfg = spi_env_cfg::type_id::create("spi_cfg");
 
-    if (spi_cfg == null)
-      `uvm_fatal("SPI_ENV_CFG", "spi_cfg is null")
+    if (!uvm_config_db#(virtual apb_if)::get(this, "", "apb_vif", spi_cfg.apb_vif))
+      `uvm_fatal("SPI_ENV_CFG", "tb_top did not provide apb_vif")
+
+    if (!uvm_config_db#(virtual spi_if)::get(this, "", "spi_vif", spi_cfg.spi_vif))
+      `uvm_fatal("SPI_ENV_CFG", "tb_top did not provide spi_vif")
+
+    if (!uvm_config_db#(virtual irq_if)::get(this, "", "irq_vif", spi_cfg.irq_vif))
+      `uvm_fatal("SPI_ENV_CFG", "tb_top did not provide irq_vif")
 
     if (!spi_cfg.validate())
       `uvm_fatal("SPI_ENV_CFG", "spi_cfg validation failed")
@@ -40,5 +47,11 @@ class spi_env extends uvm_env;
       apb_agent_h = apb_agent::type_id::create("apb_agent_h", this);
     end
   endfunction : build_phase
+
+  // Hold the reset phase until the DUT has left reset.
+  virtual task reset_phase(uvm_phase phase);
+    super.reset_phase(phase);
+    wait (spi_cfg.apb_vif.rst_n === 1'b1);
+  endtask : reset_phase
 
 endclass : spi_env
