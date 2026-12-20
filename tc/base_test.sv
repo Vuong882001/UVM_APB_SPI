@@ -16,7 +16,10 @@ class base_test extends uvm_test;
     super.build_phase(phase);
 
     test_cfg_h = test_cfg::type_id::create("test_cfg_h");
-
+    
+    configure_test_cfg();
+    if (!test_cfg_h.validate())
+      `uvm_fatal("BASE_TEST_CFG", "Test scenario configuration is invalid")
     // Publish the test-level config for descendants such as sequences.
     uvm_config_db#(test_cfg)::set(this, "*", "test_cfg", test_cfg_h);
 
@@ -32,9 +35,7 @@ class base_test extends uvm_test;
     super.main_phase(phase);
     phase.raise_objection(this, "base test scenario");
 
-    configure_test_cfg();
-    if (!test_cfg_h.validate())
-      `uvm_fatal("BASE_TEST_CFG", "Test scenario configuration is invalid")
+
 
     run_test_body();
     phase.drop_objection(this, "base test scenario complete");
