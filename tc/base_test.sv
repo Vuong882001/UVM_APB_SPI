@@ -18,6 +18,7 @@ class base_test extends uvm_test;
     test_cfg_h = test_cfg::type_id::create("test_cfg_h");
 
     configure_test_cfg();
+
     if (!test_cfg_h.validate())
       `uvm_fatal("BASE_TEST_CFG", "Test scenario configuration is invalid")
     // Publish the test-level config for descendants such as sequences.
@@ -34,9 +35,6 @@ class base_test extends uvm_test;
   virtual task main_phase(uvm_phase phase);
     super.main_phase(phase);
     phase.raise_objection(this, "base test scenario");
-
-
-
     run_test_body();
     phase.drop_objection(this, "base test scenario complete");
   endtask : main_phase
@@ -44,6 +42,8 @@ class base_test extends uvm_test;
   // Override in a concrete test to start sequences and check results.
   virtual task run_test_body();
     `uvm_info("BASE_TEST", "No test scenario supplied", UVM_LOW)
+    //User can write code here to start sequences and check results.
+
   endtask : run_test_body
 
   function void end_of_elaboration_phase(uvm_phase phase);
