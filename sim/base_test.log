@@ -1,9 +1,10 @@
 # vsim -l base_test.log -assertdebug -c tb_top "+UVM_TESTNAME=base_test" "+UVM_VERBOSITY=UVM_LOW" -do "log -r /*; run -all;" 
-# Start time: 18:30:50 on Dec 13,2026
-# ** Note: (vsim-3812) Design is being optimized...
+# Start time: 15:46:32 on Dec 20,2026
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
 # ** Warning: (vopt-2009) At least one design unit was compiled with optimization level -O0 or -O1.
 # Use vdir -l command to find such design units.
-# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+# ** Warning: ../tc/base_test.sv(20): (vopt-2875) Task "configure_test_cfg" is being called in function "build_phase".
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=2.
 # //  Questa Sim-64
 # //  Version 2021.2_1 linux_x86_64 May 15 2021
 # //
@@ -33,6 +34,8 @@
 # Loading work.irq_if(fast__2)
 # Loading work.dut_spi_top(fast)
 # Loading /home/thanhvuong/questasim/uvm-1.1d/linux_x86_64/uvm_dpi.so
+# ** Warning: (vsim-8806) Task "configure_test_cfg" is being called in function "build_phase".
+#    Time: 0 ps  Iteration: 0  Instance: /tb_top File: ../tc/base_test.sv Line: 20
 # log -r /*
 #  run -all
 # ----------------------------------------------------------------
@@ -56,41 +59,19 @@
 #       (Specify +UVM_NO_RELNOTES to turn off this notice)
 # 
 # UVM_INFO @ 0: reporter [RNTST] Running test base_test...
-# UVM_INFO ../vip/spi_env.sv(25) @ 0: uvm_test_top.spi_env [SPI_ENV_CFG] Loaded SPI environment config (APB active=1, SPI active=1, scoreboard=1, coverage=1)
-# UVM_INFO ../tc/base_test.sv(60) @ 0: uvm_test_top [TOPOLOGY] Printing UVM component topology...
-# UVM_INFO @ 0: reporter [UVMTOP] UVM testbench topology:
-# ----------------------------------------------------------
-# Name                   Type                    Size  Value
-# ----------------------------------------------------------
-# uvm_test_top           base_test               -     @484 
-#   spi_env              spi_env                 -     @504 
-#     apb_agent_h        apb_agent               -     @517 
-#       driver_h         apb_driver              -     @537 
-#         rsp_port       uvm_analysis_port       -     @552 
-#         seq_item_port  uvm_seq_item_pull_port  -     @544 
-#       monitor_h        apb_monitor             -     @529 
-# ----------------------------------------------------------
-# 
-# UVM_INFO ../vip/apb_monitor.sv(18) @ 0: uvm_test_top.spi_env.apb_agent_h.monitor_h [APB_MON] APB monitor skeleton started
-# UVM_INFO ../vip/apb_driver.sv(18) @ 0: uvm_test_top.spi_env.apb_agent_h.driver_h [APB_DRV] APB driver skeleton started
-# UVM_INFO ../tc/base_test.sv(84) @ 0: uvm_test_top [TEST_RESULT] TEST PASSED!
+# UVM_FATAL ../vip/spi_env.sv(21) @ 0: uvm_test_top.spi_env [SPI_ENV_CFG] tb_top did not provide apb_vif
 # 
 # --- UVM Report Summary ---
 # 
 # ** Report counts by severity
-# UVM_INFO :    7
+# UVM_INFO :    1
 # UVM_WARNING :    0
 # UVM_ERROR :    0
-# UVM_FATAL :    0
+# UVM_FATAL :    1
 # ** Report counts by id
-# [APB_DRV]     1
-# [APB_MON]     1
 # [RNTST]     1
 # [SPI_ENV_CFG]     1
-# [TEST_RESULT]     1
-# [TOPOLOGY]     1
-# [UVMTOP]     1
-# ** Note: $finish    : /home/thanhvuong/questasim/linux_x86_64/../verilog_src/uvm-1.1d/src/base/uvm_root.svh(430)
-#    Time: 0 ps  Iteration: 215  Instance: /tb_top
-# End time: 18:30:59 on Dec 13,2026, Elapsed time: 0:00:09
-# Errors: 0, Warnings: 1
+# ** Note: $finish    : /home/thanhvuong/questasim/linux_x86_64/../verilog_src/uvm-1.1d/src/base/uvm_report_object.svh(292)
+#    Time: 0 ps  Iteration: 7  Region: /uvm_pkg::uvm_phase::m_run_phases
+# End time: 15:46:38 on Dec 20,2026, Elapsed time: 0:00:06
+# Errors: 0, Warnings: 3

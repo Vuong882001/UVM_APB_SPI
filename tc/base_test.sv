@@ -16,7 +16,7 @@ class base_test extends uvm_test;
     super.build_phase(phase);
 
     test_cfg_h = test_cfg::type_id::create("test_cfg_h");
-    
+
     configure_test_cfg();
     if (!test_cfg_h.validate())
       `uvm_fatal("BASE_TEST_CFG", "Test scenario configuration is invalid")
@@ -27,9 +27,9 @@ class base_test extends uvm_test;
   endfunction : build_phase
 
   // Runs in main_phase so each concrete test chooses scenario values there.
-  virtual task configure_test_cfg();
+  virtual function void configure_test_cfg();
     // Override in a concrete test and assign test_cfg_h fields here.
-  endtask : configure_test_cfg
+  endfunction : configure_test_cfg
 
   virtual task main_phase(uvm_phase phase);
     super.main_phase(phase);
