@@ -15,6 +15,7 @@ class apb_agent extends uvm_agent;
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
 
+    // Get the child-specific config published by spi_env.
     if (!uvm_config_db#(apb_agent_cfg)::get(this, "", "cfg", cfg))
       `uvm_fatal("APB_AGENT_CFG", "apb_agent_cfg was not supplied to apb_agent")
 

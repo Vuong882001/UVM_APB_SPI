@@ -1,0 +1,98 @@
+# vsim -l base_test.log -assertdebug -c tb_top "+UVM_TESTNAME=base_test" "+UVM_VERBOSITY=UVM_LOW" -do "log -r /*; run -all;" 
+# Start time: 18:04:17 on Dec 20,2026
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Warning: (vopt-2009) At least one design unit was compiled with optimization level -O0 or -O1.
+# Use vdir -l command to find such design units.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+# //  Questa Sim-64
+# //  Version 2021.2_1 linux_x86_64 May 15 2021
+# //
+# //  Copyright 1991-2021 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.apb_if(fast)
+# Loading work.spi_if(fast)
+# Loading work.irq_if(fast)
+# Loading mtiUvm.uvm_pkg(fast)
+# Loading work.vip_pkg(fast)
+# Loading work.test_pkg(fast)
+# Loading work.tb_top_pkg(fast)
+# Loading mtiUvm.questa_uvm_pkg(fast)
+# Loading work.tb_top(fast)
+# Loading work.apb_if(fast__2)
+# Loading work.spi_if(fast__2)
+# Loading work.irq_if(fast__2)
+# Loading work.dut_spi_top(fast)
+# Loading /home/thanhvuong/questasim/uvm-1.1d/linux_x86_64/uvm_dpi.so
+# log -r /*
+#  run -all
+# ----------------------------------------------------------------
+# UVM-1.1d
+# (C) 2007-2013 Mentor Graphics Corporation
+# (C) 2007-2013 Cadence Design Systems, Inc.
+# (C) 2006-2013 Synopsys, Inc.
+# (C) 2011-2013 Cypress Semiconductor Corp.
+# ----------------------------------------------------------------
+# 
+#   ***********       IMPORTANT RELEASE NOTES         ************
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_NO_DEPRECATED undefined.
+#   See http://www.eda.org/svdb/view.php?id=3313 for more details.
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_OBJECT_MUST_HAVE_CONSTRUCTOR undefined.
+#   See http://www.eda.org/svdb/view.php?id=3770 for more details.
+# 
+#       (Specify +UVM_NO_RELNOTES to turn off this notice)
+# 
+# UVM_INFO @ 0: reporter [RNTST] Running test base_test...
+# UVM_INFO ../vip/spi_env.sv(32) @ 0: uvm_test_top.spi_env [SPI_ENV_CFG] Loaded SPI environment config (APB active=1, SPI active=1, scoreboard=1, coverage=1)
+# UVM_INFO ../tc/base_test.sv(68) @ 0: uvm_test_top [TOPOLOGY] Printing UVM component topology...
+# UVM_INFO @ 0: reporter [UVMTOP] UVM testbench topology:
+# ----------------------------------------------------------
+# Name                   Type                    Size  Value
+# ----------------------------------------------------------
+# uvm_test_top           base_test               -     @483 
+#   spi_env              spi_env                 -     @504 
+#     apb_agent_h        apb_agent               -     @520 
+#       driver_h         apb_driver              -     @540 
+#         rsp_port       uvm_analysis_port       -     @555 
+#         seq_item_port  uvm_seq_item_pull_port  -     @547 
+#       monitor_h        apb_monitor             -     @532 
+# ----------------------------------------------------------
+# 
+# UVM_INFO ../vip/apb_monitor.sv(18) @ 0: uvm_test_top.spi_env.apb_agent_h.monitor_h [APB_MON] APB monitor skeleton started
+# UVM_INFO ../vip/apb_driver.sv(18) @ 0: uvm_test_top.spi_env.apb_agent_h.driver_h [APB_DRV] APB driver skeleton started
+# UVM_INFO ../tc/base_test.sv(61) @ 0: uvm_test_top [BASE_TEST] No test scenario supplied
+# UVM_INFO ../tc/base_test.sv(89) @ 0: uvm_test_top [TEST_RESULT] TEST PASSED
+# 
+# --- UVM Report Summary ---
+# 
+# ** Report counts by severity
+# UVM_INFO :    8
+# UVM_WARNING :    0
+# UVM_ERROR :    0
+# UVM_FATAL :    0
+# ** Report counts by id
+# [APB_DRV]     1
+# [APB_MON]     1
+# [BASE_TEST]     1
+# [RNTST]     1
+# [SPI_ENV_CFG]     1
+# [TEST_RESULT]     1
+# [TOPOLOGY]     1
+# [UVMTOP]     1
+# ** Note: $finish    : /home/thanhvuong/questasim/linux_x86_64/../verilog_src/uvm-1.1d/src/base/uvm_root.svh(430)
+#    Time: 0 ps  Iteration: 217  Instance: /tb_top
+# End time: 18:04:25 on Dec 20,2026, Elapsed time: 0:00:08
+# Errors: 0, Warnings: 1

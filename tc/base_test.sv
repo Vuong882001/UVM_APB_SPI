@@ -13,16 +13,30 @@ class base_test extends uvm_test;
   endfunction : new
 
   function void build_phase(uvm_phase phase);
+    virtual apb_if apb_vif;
+    virtual spi_if spi_vif;
+    virtual irq_if irq_vif;
+
     super.build_phase(phase);
 
     test_cfg_h = test_cfg::type_id::create("test_cfg_h");
 
-    configure_test_cfg();
+    if (!uvm_config_db#(virtual apb_if)::get(this, "", "apb_vif", apb_vif))
+      `uvm_fatal("VIF", "Cannot get apb_vif")
 
-    if (!test_cfg_h.validate())
-      `uvm_fatal("BASE_TEST_CFG", "Test scenario configuration is invalid")
-    // Publish the test-level config for descendants such as sequences.
-    uvm_config_db#(test_cfg)::set(this, "*", "test_cfg", test_cfg_h);
+    if (!uvm_config_db#(virtual spi_if)::get(this, "", "spi_vif", spi_vif))
+      `uvm_fatal("VIF", "Cannot get spi_vif")
+
+    if (!uvm_config_db#(virtual irq_if)::get(this, "", "irq_vif", irq_vif))
+      `uvm_fatal("VIF", "Cannot get irq_vif")
+
+    // Forward only the interface handles. spi_env creates and owns spi_env_cfg.
+    uvm_config_db#(virtual apb_if)::set(this, "spi_env", "apb_vif", apb_vif);
+    uvm_config_db#(virtual spi_if)::set(this, "spi_env", "spi_vif", spi_vif);
+    uvm_config_db#(virtual irq_if)::set(this, "spi_env", "irq_vif", irq_vif);
+
+    // Publish the test-level config for the environment subtree.
+    uvm_config_db#(test_cfg)::set(this, "spi_env*", "test_cfg", test_cfg_h);
 
     spi_env_h = spi_env::type_id::create("spi_env", this);
   endfunction : build_phase
@@ -35,6 +49,9 @@ class base_test extends uvm_test;
   virtual task main_phase(uvm_phase phase);
     super.main_phase(phase);
     phase.raise_objection(this, "base test scenario");
+    configure_test_cfg();
+    if (!test_cfg_h.validate())
+      `uvm_fatal("BASE_TEST_CFG", "Test scenario configuration is invalid")
     run_test_body();
     phase.drop_objection(this, "base test scenario complete");
   endtask : main_phase

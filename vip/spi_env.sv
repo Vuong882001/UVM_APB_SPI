@@ -13,8 +13,8 @@ class spi_env extends uvm_env;
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
 
-    // The environment owns its configuration and obtains top-level VIFs from
-    // config_db. tb_top publishes these at uvm_test_top, an ancestor scope.
+    // base_test forwards the VIFs to this environment. The environment owns
+    // spi_env_cfg and gets each VIF into that config object.
     spi_cfg = spi_env_cfg::type_id::create("spi_cfg");
 
     if (!uvm_config_db#(virtual apb_if)::get(this, "", "apb_vif", spi_cfg.apb_vif))
@@ -43,6 +43,8 @@ class spi_env extends uvm_env;
       if (!apb_cfg.validate())
         `uvm_fatal("APB_AGENT_CFG", "APB agent configuration is invalid")
 
+      // Pass the APB VIF and active/passive mode down to the child agent.
+      // apb_agent gets this cfg, then forwards its VIF to driver/monitor.
       uvm_config_db#(apb_agent_cfg)::set(this, "apb_agent_h", "cfg", apb_cfg);
       apb_agent_h = apb_agent::type_id::create("apb_agent_h", this);
     end
