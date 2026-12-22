@@ -50,6 +50,6 @@ module tb_top;
     repeat (3) @(posedge apb_vif.clk);
     apb_vif.rst_n = 1'b1;
 
-    run_test("spi_controller_base_test");
+    run_test();
   end
 endmodule
