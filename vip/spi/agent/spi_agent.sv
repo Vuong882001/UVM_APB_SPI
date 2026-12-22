@@ -12,6 +12,7 @@ class spi_agent extends uvm_agent;
     if (!uvm_config_db#(spi_agent_cfg)::get(this, "", "cfg", cfg))
       `uvm_fatal("SPI_AGENT", "Cannot get spi_agent_cfg")
     cfg.validate();
+    uvm_config_db#(spi_agent_cfg)::set(this, "monitor", "cfg", cfg);
     monitor = spi_monitor::type_id::create("monitor", this);
     if (cfg.is_active == UVM_ACTIVE) begin
       sequencer = spi_sequencer::type_id::create("sequencer", this);

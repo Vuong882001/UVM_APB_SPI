@@ -1,4 +1,4 @@
-// Placeholder top for a future UVM testbench.
+// UVM HDL top: clocks/reset, interfaces, DUT and run_test().
 `timescale 1ns/1ps
 module tb_top;
 import uvm_pkg::*;

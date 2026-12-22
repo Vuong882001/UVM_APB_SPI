@@ -14,6 +14,7 @@ class apb_agent extends uvm_agent;
     if (!uvm_config_db#(apb_agent_cfg)::get(this, "", "cfg", cfg))
       `uvm_fatal("APB_AGENT", "Cannot get apb_agent_cfg")
     cfg.validate();
+    uvm_config_db#(apb_agent_cfg)::set(this, "monitor", "cfg", cfg);
     monitor = apb_monitor::type_id::create("monitor", this);
     if (cfg.is_active == UVM_ACTIVE) begin
       sequencer = apb_sequencer::type_id::create("sequencer", this);

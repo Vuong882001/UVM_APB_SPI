@@ -1,36 +1,37 @@
-:# Questa/ModelSim flow, patterned after /home/thanhvuong/UVM/sim/Makefile
+SHELL := /bin/bash
+.DEFAULT_GOAL := run
 
 TB_NAME       ?= tb_top
-TESTNAME  ?= base_test
-UVM_VERBOSITY ?= UVM_LOW
+UVM_TESTNAME  ?= spi_controller_base_test
 TESTNAME      ?= $(UVM_TESTNAME)
+UVM_VERBOSITY ?= UVM_LOW
 
-.PHONY: build compile run run_wave exec_wave clean
+#.PHONY: build compile run run_wave run_direct exec_wave clean all
 
 build compile:
-	@if [ ! -d work ]; then vlib work; fi
-	vmap work work
-	vlog -sv -O0 +acc=rn -f compile.f | tee compile.log
+	vmap work work; \
+	vlog -sv -O0 +acc=rn -f compile.f 2>&1 | tee compile.log
 
-run: compile
+run:
 	vsim -l $(TESTNAME).log -assertdebug -c $(TB_NAME) \
-	    +UVM_TESTNAME=$(TESTNAME) +UVM_VERBOSITY=$(UVM_VERBOSITY) \
-	    -do "log -r /*; run -all;"
-all: build run
+	  +UVM_TESTNAME=$(TESTNAME) +UVM_VERBOSITY=$(UVM_VERBOSITY) \
+	  -do "log -r /*; run -all;"
 
-run_wave: compile
+run_direct:
+	vmap work work; \
+	vlog -sv -O0 +acc=rn -f ../filelists/direct_test.f; \
+	vsim -c spi_master_tb -do "run -all; quit -f"
+
+run_wave:
 	vsim -debugDB -l $(TESTNAME).log -voptargs=+acc -assertdebug \
-	    -wlf $(TESTNAME).wlf \
-	    -c $(TB_NAME) +UVM_TESTNAME=$(UVM_TESTNAME) \
-	    +UVM_VERBOSITY=$(UVM_VERBOSITY) -do "log -r /$(TB_NAME)/**; run -all;"
+	  -wlf $(TESTNAME).wlf -c $(TB_NAME) \
+	  +UVM_TESTNAME=$(TESTNAME) +UVM_VERBOSITY=$(UVM_VERBOSITY) \
+	  -do "log -r /$(TB_NAME)/**; run -all;"
 
 exec_wave:
 	vsim -i
 
+all: compile run
+
 clean:
-	rm -rf work
-	rm -rf vsim.dbg
-	rm -rf *.ini
-	rm -rf *.log
-	rm -rf *.wlf
-	rm -rf transcript
+	rm -rf work vsim.dbg *.ini *.log *.wlf transcript

@@ -9,6 +9,4 @@ package spi_pkg;
   `include "spi_driver.sv"
   `include "spi_monitor.sv"
   `include "spi_agent.sv"
-  `include "spi_env_cfg.sv"
-  `include "spi_env.sv"
 endpackage

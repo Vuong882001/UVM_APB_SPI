@@ -1,5 +1,11 @@
-# Protect original DUT RTL
+# Local unencrypted DUT source; keep the checked-in protected source instead.
 /rtl/dut_spi_top.sv
-/sim/compile.log
-/sim/modelsim.ini
+
+# Questa/ModelSim generated files.
 /sim/work/
+/sim/modelsim.ini
+/sim/compile.log
+/sim/*.log
+/sim/*.wlf
+/sim/transcript
+/sim/vsim.dbg/

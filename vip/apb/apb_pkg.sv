@@ -9,6 +9,4 @@ package apb_pkg;
   `include "apb_driver.sv"
   `include "apb_monitor.sv"
   `include "apb_agent.sv"
-  `include "apb_env_cfg.sv"
-  `include "apb_env.sv"
 endpackage

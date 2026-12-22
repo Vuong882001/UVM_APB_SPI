@@ -1,6 +1,5 @@
-// Aggregate package imported by the HDL testbench top.
+// Package import hub for the HDL top.
 package tb_top_pkg;
   import uvm_pkg::*;
-  import vip_pkg::*;
-  import test_pkg::*;
+  import spi_controller_test_pkg::*;
 endpackage : tb_top_pkg

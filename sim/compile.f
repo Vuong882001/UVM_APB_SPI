@@ -1,2 +1,1 @@
--f rtl.f
--f tb.f
+-f ../filelists/tb.f
