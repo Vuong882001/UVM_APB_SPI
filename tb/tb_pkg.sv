@@ -1,4 +1,7 @@
 package tb_pkg;
   import uvm_pkg::*;
-  // Import DUT environment and test packages after those packages are compiled.
+  import apb_pkg::*;
+  import spi_pkg::*;
+  import spi_controller_env_pkg::*;
+  import spi_controller_test_pkg::*;
 endpackage
