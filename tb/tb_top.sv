@@ -1,10 +1,13 @@
 // HDL top: instantiate interfaces, clock/reset, and the DUT.
 `timescale 1ns/1ps
 module tb_top;
+
+  //Instance interface
   apb_if apb();
   spi_if spi();
   irq_if intr();
 
+  //Generate rst and clk
   initial begin
     apb.rst_n = 1'b0;
     apb.clk = 1'b0;

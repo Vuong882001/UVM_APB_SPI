@@ -9,9 +9,11 @@ module uvm_tb_top (
   import tb_top_pkg::*;
 
   initial begin
+    //Set vif
     uvm_config_db#(virtual apb_if)::set(null, "uvm_test_top", "apb_vif", apb);
     uvm_config_db#(virtual spi_if)::set(null, "uvm_test_top", "spi_vif", spi);
     uvm_config_db#(virtual irq_if)::set(null, "uvm_test_top", "irq_vif", intr);
+    //Run test
     run_test();
   end
 endmodule : uvm_tb_top
