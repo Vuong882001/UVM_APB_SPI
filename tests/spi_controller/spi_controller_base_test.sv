@@ -49,6 +49,7 @@ class spi_controller_base_test extends uvm_test;
 
   virtual task run_test_body();
     `uvm_info("CTRL_TEST", "No scenario supplied by the derived test", UVM_LOW)
+    #200;
   endtask : run_test_body
 
   function void end_of_elaboration_phase(uvm_phase phase);
@@ -56,14 +57,45 @@ class spi_controller_base_test extends uvm_test;
     uvm_top.print_topology();
   endfunction : end_of_elaboration_phase
 
-  function void report_phase(uvm_phase phase);
-    uvm_report_server report_server;
-    super.report_phase(phase);
-    report_server = uvm_report_server::get_server();
-    if ((report_server.get_severity_count(UVM_ERROR) != 0) ||
-        (report_server.get_severity_count(UVM_FATAL) != 0))
-      `uvm_info("TEST_RESULT", "TEST FAILED", UVM_NONE)
-    else
-      `uvm_info("TEST_RESULT", "TEST PASSED", UVM_NONE)
-  endfunction : report_phase
+//--------------------------------------------------------
+// Report phase
+//--------------------------------------------------------
+ function void report_phase(uvm_phase phase);
+  uvm_report_server report;
+  super.report_phase(phase);
+  report = uvm_report_server::get_server();
+
+  // Check test result
+  if ((report.get_severity_count(UVM_ERROR) == 0) &&
+      (report.get_severity_count(UVM_FATAL) == 0)) begin
+
+    $display("\n\n");
+    $display("\t                    _____________________________________");
+    $display("\t                   /                                     \\");
+    $display("\t ////////////////////.          TEST PASSED            ./////////////////////");
+    $display("\t                   \\_____________________________________/");
+  end
+  else begin
+
+    $display("\n");
+    $display("\t                          _________________________");
+    $display("\t                         X                         X");
+    $display("\t///////////////////XXXXXX       TEST FAILED         XXXXXX///////////////////");
+    $display("\t                         X_________________________X");
+    $display("\n");
+
+  end
+
+  // Report summary
+  $display("\n");
+  $display("                              Summary");
+  $display("-----------------------------------------------------------------------------");
+  $display("   UVM_FATAL Count   : %3d", report.get_severity_count(UVM_FATAL));
+  $display("   UVM_ERROR Count   : %3d", report.get_severity_count(UVM_ERROR));
+  $display("   UVM_WARNING Count : %3d", report.get_severity_count(UVM_WARNING));
+  $display("   UVM_INFO Count    : %3d", report.get_severity_count(UVM_INFO));
+  $display("-----------------------------------------------------------------------------");
+
+ endfunction : report_phase
+
 endclass : spi_controller_base_test
