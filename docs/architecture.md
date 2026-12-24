@@ -10,8 +10,9 @@ An `apb_env` or `spi_env` is a thin composition point for future protocol-level 
 `spi_controller_env` composes APB and SPI agents and owns DUT-specific virtual sequences, reference model, scoreboard, and functional coverage. It must not contain low-level APB/SPI pin timing code.
 
 ## Configuration ownership
-- VIP config: interface handle, active/passive mode, protocol settings.
-- DUT env config: agent configs and optional component enables.
+- VIP config: active/passive mode and protocol settings.
+- Virtual interfaces: separate typed `config_db` resources passed down each component level.
+- DUT env config: agent configs and optional component enables; it does not store VIF handles.
 - Test config: scenario knobs and test-specific setup.
 - DUT register programming: sequences or RAL, not hard-coded in drivers.
 

@@ -4,17 +4,19 @@ class spi_controller_base_test extends uvm_test;
   spi_controller_test_cfg test_cfg;
   spi_controller_env env;
 
+  //Handle interface
+  virtual apb_if apb_vif;
+  virtual spi_if spi_vif;
+  virtual irq_if irq_vif;
+
   function new(string name = "spi_controller_base_test", uvm_component parent = null);
     super.new(name, parent);
   endfunction : new
 
   function void build_phase(uvm_phase phase);
-    virtual apb_if apb_vif;
-    virtual spi_if spi_vif;
-    virtual irq_if irq_vif;
-
     super.build_phase(phase);
 
+    //Get vif
     if (!uvm_config_db#(virtual apb_if)::get(this, "", "apb_vif", apb_vif))
       `uvm_fatal("CTRL_TEST", "Cannot get apb_vif from tb_top")
     if (!uvm_config_db#(virtual spi_if)::get(this, "", "spi_vif", spi_vif))
@@ -23,6 +25,7 @@ class spi_controller_base_test extends uvm_test;
       `uvm_fatal("CTRL_TEST", "Cannot get irq_vif from tb_top")
 
     test_cfg = spi_controller_test_cfg::type_id::create("test_cfg");
+    //Set vif
     uvm_config_db#(spi_controller_test_cfg)::set(this, "env*", "test_cfg", test_cfg);
 
     // Forward VIFs to the environment; the environment creates env_cfg and agent configs.
@@ -48,8 +51,9 @@ class spi_controller_base_test extends uvm_test;
   endtask : main_phase
 
   virtual task run_test_body();
-    `uvm_info("CTRL_TEST", "No scenario supplied by the derived test", UVM_LOW)
+    `uvm_info("BASE_TEST", "Start base test", UVM_LOW)
     #200;
+    `uvm_info("BASE_TEST", "End base test", UVM_LOW)
   endtask : run_test_body
 
   function void end_of_elaboration_phase(uvm_phase phase);

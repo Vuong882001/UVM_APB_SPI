@@ -18,7 +18,7 @@ The repository separates reusable protocol VIP from the SPI-controller integrati
 
 `tb_top` sets the APB, SPI, and interrupt VIFs on `uvm_test_top`. The base test gets them and sets them on the environment. The controller environment creates its own environment config and APB/SPI agent configs, then sets each agent config on the matching agent. Each agent passes its config to its driver and monitor.
 
-The environment owns topology and VIF configuration. Tests own scenario settings and choose concrete values in `main_phase` before starting stimulus.
+The environment owns topology and agent configuration. VIFs travel as separate `config_db` resources: the test sets them on the environment, the environment sets them on each agent, and each agent sets them on its driver and monitor. Agent config objects carry policy such as active/passive mode, never interface handles. Tests own scenario settings and choose concrete values in `main_phase` before starting stimulus.
 
 ## Build
 

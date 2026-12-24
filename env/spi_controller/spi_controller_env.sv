@@ -7,15 +7,15 @@ class spi_controller_env extends uvm_env;
   spi_controller_virtual_sequencer vseqr;
   spi_controller_scoreboard scoreboard;
 
+  virtual apb_if apb_vif;
+  virtual spi_if spi_vif;
+  virtual irq_if irq_vif;
+
   function new(string name = "spi_controller_env", uvm_component parent = null);
     super.new(name, parent);
   endfunction : new
 
   function void build_phase(uvm_phase phase);
-    virtual apb_if apb_vif;
-    virtual spi_if spi_vif;
-    virtual irq_if irq_vif;
-
     super.build_phase(phase);
 
     // The DUT environment owns its config and receives only its VIFs from the test.
@@ -28,17 +28,17 @@ class spi_controller_env extends uvm_env;
 
     cfg = spi_controller_env_cfg::type_id::create("cfg");
     cfg.apb_cfg = apb_agent_cfg::type_id::create("apb_cfg");
-    cfg.apb_cfg.vif = apb_vif;
     cfg.spi_cfg = spi_agent_cfg::type_id::create("spi_cfg");
-    cfg.spi_cfg.vif = spi_vif;
-    cfg.irq_vif = irq_vif;
 
     configure_env_cfg();
     if (!cfg.validate())
       `uvm_fatal("CTRL_ENV", "spi_controller_env_cfg validation failed")
 
+    // Set each config object and VIF as independent resources for its agent.
     uvm_config_db#(apb_agent_cfg)::set(this, "apb", "cfg", cfg.apb_cfg);
+    uvm_config_db#(virtual apb_if)::set(this, "apb", "apb_vif", apb_vif);
     uvm_config_db#(spi_agent_cfg)::set(this, "spi", "cfg", cfg.spi_cfg);
+    uvm_config_db#(virtual spi_if)::set(this, "spi", "spi_vif", spi_vif);
 
     apb = apb_agent::type_id::create("apb", this);
     spi = spi_agent::type_id::create("spi", this);
@@ -61,6 +61,6 @@ class spi_controller_env extends uvm_env;
 
   virtual task reset_phase(uvm_phase phase);
     super.reset_phase(phase);
-    wait (cfg.apb_cfg.vif.rst_n === 1'b1);
+    wait (apb_vif.rst_n === 1'b1);
   endtask : reset_phase
 endclass : spi_controller_env

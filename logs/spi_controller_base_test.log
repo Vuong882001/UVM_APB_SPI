@@ -1,5 +1,5 @@
 # vsim -l ../logs/spi_controller_base_test.log -assertdebug -c tb_top "+UVM_TESTNAME=spi_controller_base_test" "+UVM_VERBOSITY=UVM_LOW" -do "log -r /*; run -all;" 
-# Start time: 14:36:36 on Dec 23,2026
+# Start time: 15:55:05 on Dec 24,2026
 # ** Note: (vsim-3813) Design is being optimized due to module recompilation...
 # ** Warning: (vopt-2009) At least one design unit was compiled with optimization level -O0 or -O1.
 # Use vdir -l command to find such design units.
@@ -103,7 +103,8 @@
 #       num_last_rsps        integral                          32    'd1  
 # ------------------------------------------------------------------------
 # 
-# UVM_INFO ../tests/spi_controller/spi_controller_base_test.sv(51) @ 0: uvm_test_top [CTRL_TEST] No scenario supplied by the derived test
+# UVM_INFO ../tests/spi_controller/spi_controller_base_test.sv(54) @ 0: uvm_test_top [BASE_TEST] Start base test
+# UVM_INFO ../tests/spi_controller/spi_controller_base_test.sv(56) @ 200: uvm_test_top [BASE_TEST] End base test
 # 
 # 
 # 
@@ -118,21 +119,21 @@
 #    UVM_FATAL Count   :   0
 #    UVM_ERROR Count   :   0
 #    UVM_WARNING Count :   0
-#    UVM_INFO Count    :   3
+#    UVM_INFO Count    :   4
 # -----------------------------------------------------------------------------
 # 
 # --- UVM Report Summary ---
 # 
 # ** Report counts by severity
-# UVM_INFO :    3
+# UVM_INFO :    4
 # UVM_WARNING :    0
 # UVM_ERROR :    0
 # UVM_FATAL :    0
 # ** Report counts by id
-# [CTRL_TEST]     1
+# [BASE_TEST]     2
 # [RNTST]     1
 # [UVMTOP]     1
 # ** Note: $finish    : /home/thanhvuong/questasim/linux_x86_64/../verilog_src/uvm-1.1d/src/base/uvm_root.svh(430)
 #    Time: 200 ps  Iteration: 97  Instance: /tb_top/uvm_tb_top_i
-# End time: 14:36:45 on Dec 23,2026, Elapsed time: 0:00:09
+# End time: 15:55:15 on Dec 24,2026, Elapsed time: 0:00:10
 # Errors: 0, Warnings: 1
