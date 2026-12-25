@@ -1,14 +1,16 @@
 `timescale 1ns/1ps
 
 module spi_master_tb;
-    localparam logic [7:0] REG_CTRL       = 8'h00;
-    localparam logic [7:0] REG_STATUS     = 8'h04;
-    localparam logic [7:0] REG_TXDATA     = 8'h08;
-    localparam logic [7:0] REG_RXDATA     = 8'h0c;
-    localparam logic [7:0] REG_DIVIDER    = 8'h10;
-    localparam logic [7:0] REG_CONFIG     = 8'h14;
-    localparam logic [7:0] REG_IRQ_ENABLE = 8'h18;
-    localparam logic [7:0] REG_IRQ_STATUS = 8'h1c;
+    import spi_controller_reg_pkg::*;
+    localparam logic [31:0] BASE_ADDR = 32'h4000_0000;
+    localparam logic [31:0] REG_CTRL = SPI_REG_CTRL;
+    localparam logic [31:0] REG_STATUS = SPI_REG_STATUS;
+    localparam logic [31:0] REG_TXDATA = SPI_REG_TXDATA;
+    localparam logic [31:0] REG_RXDATA = SPI_REG_RXDATA;
+    localparam logic [31:0] REG_DIVIDER = SPI_REG_DIVIDER;
+    localparam logic [31:0] REG_CONFIG = SPI_REG_CONFIG;
+    localparam logic [31:0] REG_IRQ_ENABLE = SPI_REG_IRQ_ENABLE;
+    localparam logic [31:0] REG_IRQ_STATUS = SPI_REG_IRQ_STATUS;
 
     apb_if apb();
     spi_if spi();
@@ -26,7 +28,7 @@ module spi_master_tb;
     always @(negedge apb.clk)
         spi.ext_miso = spi.spi_mosi;
 
-    dut_spi_top dut (
+    dut_spi_top #(.BASE_ADDR(BASE_ADDR)) dut (
         .clk(apb.clk), .rst_n(apb.rst_n),
         .psel(apb.psel), .penable(apb.penable), .pwrite(apb.pwrite),
         .paddr(apb.paddr), .pwdata(apb.pwdata), .prdata(apb.prdata),
@@ -41,16 +43,19 @@ module spi_master_tb;
             rising_edges = rising_edges + 1;
     end
 
-    task automatic apb_write(input logic [7:0] addr, input logic [31:0] data);
+    task automatic apb_write(input logic [31:0] addr, input logic [31:0] data);
         begin
             @(negedge apb.clk);
             apb.psel = 1'b1;
             apb.penable = 1'b0;
             apb.pwrite = 1'b1;
-            apb.paddr = addr;
+            apb.paddr = BASE_ADDR + addr;
             apb.pwdata = data;
             @(negedge apb.clk);
             apb.penable = 1'b1;
+            #1;
+            if (apb.pready !== 1'b1 || apb.pslverr !== 1'b0)
+                $fatal(1, "APB write failed: addr=%08h pslverr=%b", addr, apb.pslverr);
             @(negedge apb.clk);
             apb.psel = 1'b0;
             apb.penable = 1'b0;
@@ -58,19 +63,43 @@ module spi_master_tb;
         end
     endtask
 
-    task automatic apb_read(input logic [7:0] addr, output logic [31:0] data);
+    task automatic apb_read(input logic [31:0] addr, output logic [31:0] data);
         begin
             @(negedge apb.clk);
             apb.psel = 1'b1;
             apb.penable = 1'b0;
             apb.pwrite = 1'b0;
-            apb.paddr = addr;
+            apb.paddr = BASE_ADDR + addr;
             @(negedge apb.clk);
             apb.penable = 1'b1;
-            #1 data = apb.prdata;
+            #1;
+            if (apb.pready !== 1'b1 || apb.pslverr !== 1'b0)
+                $fatal(1, "APB read failed: addr=%08h pslverr=%b", addr, apb.pslverr);
+            data = apb.prdata;
             @(negedge apb.clk);
             apb.psel = 1'b0;
             apb.penable = 1'b0;
+        end
+    endtask
+
+
+    task automatic expect_apb_error(input logic [31:0] addr, input bit write_access);
+        begin
+            @(negedge apb.clk);
+            apb.psel = 1'b1;
+            apb.penable = 1'b0;
+            apb.pwrite = write_access;
+            apb.paddr = BASE_ADDR + addr;
+            apb.pwdata = 32'h0;
+            @(negedge apb.clk);
+            apb.penable = 1'b1;
+            #1;
+            if (apb.pready !== 1'b1 || apb.pslverr !== 1'b1)
+                $fatal(1, "Expected APB error at addr=%08h, got pslverr=%b", addr, apb.pslverr);
+            @(negedge apb.clk);
+            apb.psel = 1'b0;
+            apb.penable = 1'b0;
+            apb.pwrite = 1'b0;
         end
     endtask
 
@@ -169,7 +198,7 @@ module spi_master_tb;
         apb.psel = 1'b0;
         apb.penable = 1'b0;
         apb.pwrite = 1'b0;
-        apb.paddr = 8'h00;
+        apb.paddr = 32'h0000_0000;
         apb.pwdata = 32'h0;
         spi.ext_master_enable = 1'b0;
         spi.ext_sclk = 1'b0;
@@ -185,6 +214,8 @@ module spi_master_tb;
 
         if (apb.pready !== 1'b1 || apb.pslverr !== 1'b0)
             $fatal(1, "Unexpected APB ready/error response");
+        expect_apb_error(32'h0000_0020, 1'b0);
+        expect_apb_error(32'h0000_0002, 1'b0);
         // Configure the SPI master for a 2-cycle divider 2 apb clock = 1 cycle SPI clock.
         apb_write(REG_DIVIDER, 32'd2);
         // Enable the transfer-complete interrupt.

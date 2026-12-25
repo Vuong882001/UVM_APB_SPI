@@ -1,5 +1,5 @@
 # vsim -l ../logs/spi_controller_base_test.log -assertdebug -c tb_top "+UVM_TESTNAME=spi_controller_base_test" "+UVM_VERBOSITY=UVM_LOW" -do "log -r /*; run -all;" 
-# Start time: 17:23:25 on Dec 24,2026
+# Start time: 11:18:36 on Dec 25,2026
 # ** Note: (vsim-3813) Design is being optimized due to module recompilation...
 # ** Warning: (vopt-2009) At least one design unit was compiled with optimization level -O0 or -O1.
 # Use vdir -l command to find such design units.
@@ -24,6 +24,8 @@
 # Loading work.spi_if(fast__2)
 # Loading work.irq_if(fast__2)
 # Loading work.dut_spi_top(fast)
+# Loading work.spi_controller_reg_pkg(fast)
+# Loading work.spi_controller_core(fast)
 # Loading work.apb_if(fast)
 # Loading work.spi_if(fast)
 # Loading work.irq_if(fast)
@@ -135,5 +137,5 @@
 # [UVMTOP]     1
 # ** Note: $finish    : /home/thanhvuong/questasim/linux_x86_64/../verilog_src/uvm-1.1d/src/base/uvm_root.svh(430)
 #    Time: 200 ps  Iteration: 97  Instance: /tb_top/uvm_tb_top_i
-# End time: 17:23:39 on Dec 24,2026, Elapsed time: 0:00:14
+# End time: 11:18:42 on Dec 25,2026, Elapsed time: 0:00:06
 # Errors: 0, Warnings: 1

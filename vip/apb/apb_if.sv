@@ -2,7 +2,7 @@
 interface apb_if;
   logic clk, rst_n;
   logic psel, penable, pwrite;
-  logic [7:0] paddr;
+  logic [31:0] paddr;
   logic [31:0] pwdata, prdata;
   logic pready, pslverr;
 

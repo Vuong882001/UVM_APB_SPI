@@ -1,6 +1,3 @@
-# Local unencrypted DUT source; keep the checked-in protected source instead.
-#/rtl/dut_spi_top.sv
-
 # Questa/ModelSim generated files.
 /sim/work/
 /sim/modelsim.ini

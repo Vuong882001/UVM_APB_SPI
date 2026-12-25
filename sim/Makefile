@@ -8,13 +8,17 @@ UVM_VERBOSITY ?= UVM_LOW
 
 LOG_DIR := ../logs
 
-#.PHONY: build compile run run_wave run_direct exec_wave clean all
+.PHONY: build compile run run_wave run_direct exec_wave clean all
+
+# Questa's PATH/license environment is not inherited reliably by new shells.
+# Source the project setup script in the same shell as every simulator command.
+#SETUP := . ./py_set_up.sh
 
 $(LOG_DIR):
 	mkdir -p $@
 
 build compile:
-	vmap work work; \
+	vmap work work && \
 	vlog -sv -O0 +acc=rn -f compile.f | tee compile.log
 
 run: | $(LOG_DIR)
@@ -23,8 +27,8 @@ run: | $(LOG_DIR)
 	  -do "log -r /*; run -all;"
 
 run_direct:
-	vmap work work; \
-	vlog -sv -O0 +acc=rn -f ../filelists/direct_test.f; \
+	vmap work work && \
+	vlog -sv -O0 +acc=rn -f ../filelists/direct_test.f && \
 	vsim -c spi_master_tb -do "run -all; quit -f"
 
 run_wave: | $(LOG_DIR)
