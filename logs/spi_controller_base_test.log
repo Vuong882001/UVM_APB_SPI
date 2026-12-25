@@ -1,5 +1,5 @@
 # vsim -l ../logs/spi_controller_base_test.log -assertdebug -c tb_top "+UVM_TESTNAME=spi_controller_base_test" "+UVM_VERBOSITY=UVM_LOW" -do "log -r /*; run -all;" 
-# Start time: 15:55:05 on Dec 24,2026
+# Start time: 17:23:25 on Dec 24,2026
 # ** Note: (vsim-3813) Design is being optimized due to module recompilation...
 # ** Warning: (vopt-2009) At least one design unit was compiled with optimization level -O0 or -O1.
 # Use vdir -l command to find such design units.
@@ -66,37 +66,37 @@
 # ------------------------------------------------------------------------
 # uvm_test_top               spi_controller_base_test          -     @484 
 #   env                      spi_controller_env                -     @505 
-#     apb                    apb_agent                         -     @525 
-#       driver               apb_driver                        -     @791 
-#         rsp_port           uvm_analysis_port                 -     @806 
-#         seq_item_port      uvm_seq_item_pull_port            -     @798 
-#       monitor              apb_monitor                       -     @667 
-#         ap                 uvm_analysis_port                 -     @674 
-#       sequencer            apb_sequencer                     -     @682 
-#         rsp_export         uvm_analysis_export               -     @689 
-#         seq_item_export    uvm_seq_item_pull_imp             -     @783 
+#     apb                    apb_agent                         -     @529 
+#       driver               apb_driver                        -     @800 
+#         rsp_port           uvm_analysis_port                 -     @815 
+#         seq_item_port      uvm_seq_item_pull_port            -     @807 
+#       monitor              apb_monitor                       -     @674 
+#         ap                 uvm_analysis_port                 -     @681 
+#       sequencer            apb_sequencer                     -     @691 
+#         rsp_export         uvm_analysis_export               -     @698 
+#         seq_item_export    uvm_seq_item_pull_imp             -     @792 
 #         arbitration_queue  array                             0     -    
 #         lock_queue         array                             0     -    
 #         num_last_reqs      integral                          32    'd1  
 #         num_last_rsps      integral                          32    'd1  
-#     scoreboard             spi_controller_scoreboard         -     @648 
-#       spi_imp              uvm_analysis_imp                  -     @655 
-#     spi                    spi_agent                         -     @532 
-#       driver               spi_driver                        -     @950 
-#         rsp_port           uvm_analysis_port                 -     @965 
-#         seq_item_port      uvm_seq_item_pull_port            -     @957 
-#       monitor              spi_monitor                       -     @826 
-#         ap                 uvm_analysis_port                 -     @833 
-#       sequencer            spi_sequencer                     -     @841 
-#         rsp_export         uvm_analysis_export               -     @848 
-#         seq_item_export    uvm_seq_item_pull_imp             -     @942 
+#     scoreboard             spi_controller_scoreboard         -     @652 
+#       spi_imp              uvm_analysis_imp                  -     @659 
+#     spi                    spi_agent                         -     @536 
+#       driver               spi_driver                        -     @965 
+#         rsp_port           uvm_analysis_port                 -     @980 
+#         seq_item_port      uvm_seq_item_pull_port            -     @972 
+#       monitor              spi_monitor                       -     @839 
+#         ap                 uvm_analysis_port                 -     @846 
+#       sequencer            spi_sequencer                     -     @856 
+#         rsp_export         uvm_analysis_export               -     @863 
+#         seq_item_export    uvm_seq_item_pull_imp             -     @957 
 #         arbitration_queue  array                             0     -    
 #         lock_queue         array                             0     -    
 #         num_last_reqs      integral                          32    'd1  
 #         num_last_rsps      integral                          32    'd1  
-#     vseqr                  spi_controller_virtual_sequencer  -     @539 
-#       rsp_export           uvm_analysis_export               -     @546 
-#       seq_item_export      uvm_seq_item_pull_imp             -     @640 
+#     vseqr                  spi_controller_virtual_sequencer  -     @543 
+#       rsp_export           uvm_analysis_export               -     @550 
+#       seq_item_export      uvm_seq_item_pull_imp             -     @644 
 #       arbitration_queue    array                             0     -    
 #       lock_queue           array                             0     -    
 #       num_last_reqs        integral                          32    'd1  
@@ -135,5 +135,5 @@
 # [UVMTOP]     1
 # ** Note: $finish    : /home/thanhvuong/questasim/linux_x86_64/../verilog_src/uvm-1.1d/src/base/uvm_root.svh(430)
 #    Time: 200 ps  Iteration: 97  Instance: /tb_top/uvm_tb_top_i
-# End time: 15:55:15 on Dec 24,2026, Elapsed time: 0:00:10
+# End time: 17:23:39 on Dec 24,2026, Elapsed time: 0:00:14
 # Errors: 0, Warnings: 1
