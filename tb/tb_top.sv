@@ -13,7 +13,6 @@ module tb_top;
   initial begin
     apb.rst_n = 1'b0;
     $display("[%0t] TB_TOP: reset ASSERTED (rst_n=0)", $time);
-    apb.clk = 1'b0;
     repeat (10) @(negedge apb.clk);
     apb.rst_n = 1'b1;
     $display("[%0t] TB_TOP: reset DEASSERTED (rst_n=1)", $time);
