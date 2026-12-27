@@ -19,7 +19,7 @@ module tb_top;
     $display("[%0t] TB_TOP: reset DEASSERTED (rst_n=1)", $time);
   end
 
-  begin
+  initial begin
    apb.clk = 1'b0;
   end
 
