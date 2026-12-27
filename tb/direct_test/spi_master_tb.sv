@@ -19,6 +19,8 @@ module spi_master_tb;
     integer rising_edges = 0;
     logic [7:0] slave_rx;
     logic [31:0] value;
+    logic core_sclk_o, core_cs_n_o, core_mosi_o, core_miso_o;
+    logic core_sclk_oe, core_cs_n_oe, core_mosi_oe, core_miso_oe;
     // Clock generation = 100 MHz APB clock, 10 ns period.
     initial apb.clk = 1'b0;
     always #5 apb.clk = ~apb.clk;
@@ -28,13 +30,23 @@ module spi_master_tb;
     always @(negedge apb.clk)
         spi.ext_miso = spi.spi_mosi;
 
-    dut_spi_top #(.BASE_ADDR(BASE_ADDR)) dut (
+    // Testbench pad glue resolves the core output enables with the external BFM.
+    assign spi.spi_sclk = core_sclk_oe ? core_sclk_o : 1'bz;
+    assign spi.spi_cs_n = core_cs_n_oe ? core_cs_n_o : 1'bz;
+    assign spi.spi_mosi = core_mosi_oe ? core_mosi_o : 1'bz;
+    assign spi.spi_miso = core_miso_oe ? core_miso_o : 1'bz;
+
+    spi_controller_core #(.BASE_ADDR(BASE_ADDR)) dut (
         .clk(apb.clk), .rst_n(apb.rst_n),
         .psel(apb.psel), .penable(apb.penable), .pwrite(apb.pwrite),
         .paddr(apb.paddr), .pwdata(apb.pwdata), .prdata(apb.prdata),
         .pready(apb.pready), .pslverr(apb.pslverr),
-        .spi_sclk(spi.spi_sclk), .spi_cs_n(spi.spi_cs_n),
-        .spi_mosi(spi.spi_mosi), .spi_miso(spi.spi_miso),
+        .spi_sclk_i(spi.spi_sclk), .spi_cs_n_i(spi.spi_cs_n),
+        .spi_mosi_i(spi.spi_mosi), .spi_miso_i(spi.spi_miso),
+        .spi_sclk_o(core_sclk_o), .spi_cs_n_o(core_cs_n_o),
+        .spi_mosi_o(core_mosi_o), .spi_miso_o(core_miso_o),
+        .spi_sclk_oe(core_sclk_oe), .spi_cs_n_oe(core_cs_n_oe),
+        .spi_mosi_oe(core_mosi_oe), .spi_miso_oe(core_miso_oe),
         .irq(intr.irq)
     );
 

@@ -10,12 +10,12 @@
 //   0x18 IRQ_ENABLE [0] transfer-complete interrupt enable
 //   0x1c IRQ_STATUS[0] transfer-complete pending, write 1 to clear
 //
-// The core uses separate SPI input/output/output-enable signals. The standalone
-// wrapper below maps these to tri-state pads for the current testbench.
+// The core uses separate SPI input/output/output-enable signals. Pad resolution
+// and tri-state behavior belong to the SoC integration or verification setup.
 // The master generates SPI mode 0. In slave mode, SCLK/CS/MOSI are sampled
 // in the APB clock domain; slave SCLK must be sufficiently slower than clk
-// (at least four clk cycles per SCLK half-period). The standalone wrapper
-// models the shared resolved pads; the SoC-facing core exports explicit OEs.
+// (at least four clk cycles per SCLK half-period). The core has no pad or
+// tri-state technology assumptions.
 module spi_controller_core #(
     parameter logic [31:0] BASE_ADDR = 32'h0000_0000
 ) (
@@ -286,59 +286,3 @@ module spi_controller_core #(
         end
     end
 endmodule
-
-// Standalone simulation/pad wrapper. SoC integrations should instantiate
-// spi_controller_core and connect its output enables to technology pad cells.
-module dut_spi_top #(
-    parameter logic [31:0] BASE_ADDR = 32'h0000_0000
-) (
-    input  logic        clk,
-    input  logic        rst_n,
-    input  logic        psel,
-    input  logic        penable,
-    input  logic        pwrite,
-    input  logic [31:0] paddr,
-    input  logic [31:0] pwdata,
-    output logic [31:0] prdata,
-    output logic        pready,
-    output logic        pslverr,
-    inout  wire         spi_sclk,
-    inout  wire         spi_cs_n,
-    inout  wire         spi_mosi,
-    inout  wire         spi_miso,
-    output logic        irq
-);
-    logic spi_sclk_o, spi_cs_n_o, spi_mosi_o, spi_miso_o;
-    logic spi_sclk_oe, spi_cs_n_oe, spi_mosi_oe, spi_miso_oe;
-
-    assign spi_sclk = spi_sclk_oe ? spi_sclk_o : 1'bz;
-    assign spi_cs_n = spi_cs_n_oe ? spi_cs_n_o : 1'bz;
-    assign spi_mosi = spi_mosi_oe ? spi_mosi_o : 1'bz;
-    assign spi_miso = spi_miso_oe ? spi_miso_o : 1'bz;
-
-    spi_controller_core #(.BASE_ADDR(BASE_ADDR)) core (
-        .clk(clk),
-        .rst_n(rst_n),
-        .psel(psel),
-        .penable(penable),
-        .pwrite(pwrite),
-        .paddr(paddr),
-        .pwdata(pwdata),
-        .prdata(prdata),
-        .pready(pready),
-        .pslverr(pslverr),
-        .spi_sclk_i(spi_sclk),
-        .spi_cs_n_i(spi_cs_n),
-        .spi_mosi_i(spi_mosi),
-        .spi_miso_i(spi_miso),
-        .spi_sclk_o(spi_sclk_o),
-        .spi_cs_n_o(spi_cs_n_o),
-        .spi_mosi_o(spi_mosi_o),
-        .spi_miso_o(spi_miso_o),
-        .spi_sclk_oe(spi_sclk_oe),
-        .spi_cs_n_oe(spi_cs_n_oe),
-        .spi_mosi_oe(spi_mosi_oe),
-        .spi_miso_oe(spi_miso_oe),
-        .irq(irq)
-    );
-endmodule : dut_spi_top

@@ -28,9 +28,9 @@ Instantiate `spi_controller_core` in the SoC with the peripheral's address-map b
 spi_controller_core #(.BASE_ADDR(32'h4000_0000)) u_spi (...);
 ```
 
-It uses a 32-bit APB address and exposes separate `spi_*_i`, `spi_*_o`, and `spi_*_oe` signals. Connect these to the selected technology's pad cells. MISO output-enable is active only while the slave is selected. The `dut_spi_top` wrapper retains tri-state pins for the local HDL testbench. APB rejects unmapped, unaligned, and writes to read-only registers with `PSLVERR`. Divider writes during a transfer take effect on the next master transfer.
+It uses a 32-bit APB address and exposes separate `spi_*_i`, `spi_*_o`, and `spi_*_oe` signals. Connect these to the selected technology's pad cells. MISO output-enable is active only while the slave is selected. Testbench tops resolve these signals with external BFMs; the delivered RTL contains no tri-state wrapper. APB rejects unmapped, unaligned, and writes to read-only registers with `PSLVERR`. Divider writes during a transfer take effect on the next master transfer.
 
-The checked-in `rtl/dut_spi_top.sv` and `rtl/spi_controller_reg_pkg.sv` are the default build sources. The register package defines offsets shared with verification. Slave mode currently requires each external SCLK half-period to span at least four APB clock cycles. `rst_n` asserts asynchronously; the SoC reset controller must provide a clean deassertion synchronized to `clk`. The legacy protected `.svp` copy is not in the default filelist; regenerate it from the `.sv` source before producing a protected release.
+The checked-in `rtl/spi_controller_core.sv` and `rtl/spi_controller_reg_pkg.sv` are the default build sources. The register package defines offsets shared with verification. Slave mode currently requires each external SCLK half-period to span at least four APB clock cycles. `rst_n` asserts asynchronously; the SoC reset controller must provide a clean deassertion synchronized to `clk`. The legacy protected `.svp` copy is not in the default filelist; regenerate it from the `.sv` source before producing a protected release.
 
 ## Build
 
